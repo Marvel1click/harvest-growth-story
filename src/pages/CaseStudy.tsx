@@ -14,6 +14,7 @@ import clientPortrait from "@/assets/client-portrait.jpg";
 const CaseStudy = () => {
   const [activeSection, setActiveSection] = useState('overview');
   const [isVisible, setIsVisible] = useState({});
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const sections = [
     { id: 'overview', label: 'Overview' },
@@ -79,7 +80,7 @@ const CaseStudy = () => {
               </Button>
               
               {/* Mobile Menu */}
-              <Sheet>
+              <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
                 <SheetTrigger asChild>
                   <Button variant="ghost" size="sm" className="md:hidden">
                     <Menu className="h-5 w-5" />
@@ -95,7 +96,10 @@ const CaseStudy = () => {
                       {sections.map((section) => (
                         <button
                           key={section.id}
-                          onClick={() => scrollToSection(section.id)}
+                          onClick={() => {
+                            scrollToSection(section.id);
+                            setIsMobileMenuOpen(false);
+                          }}
                           className={`text-left text-base font-medium transition-colors duration-200 p-3 rounded-lg ${
                             activeSection === section.id 
                               ? 'text-primary bg-primary/10' 
