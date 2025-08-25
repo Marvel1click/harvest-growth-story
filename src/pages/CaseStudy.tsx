@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Leaf, Truck, RefreshCw, TrendingUp, Users, CheckCircle, ChevronDown, ChevronUp } from 'lucide-react';
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { ArrowRight, Leaf, Truck, RefreshCw, TrendingUp, Users, CheckCircle, ChevronDown, ChevronUp, Menu } from 'lucide-react';
 
 // Import generated images
 import heroImage from "@/assets/hero-organic-harvest.jpg";
@@ -50,9 +51,11 @@ const CaseStudy = () => {
     <div className="min-h-screen bg-background">
       {/* Sticky Navigation */}
       <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-4 sm:px-6 py-4">
           <div className="flex items-center justify-between">
-            <div className="font-display font-bold text-xl text-foreground">Agency Portfolio</div>
+            <div className="font-display font-bold text-lg sm:text-xl text-foreground">Agency Portfolio</div>
+            
+            {/* Desktop Navigation */}
             <div className="hidden md:flex space-x-8">
               {sections.map((section) => (
                 <button
@@ -68,9 +71,50 @@ const CaseStudy = () => {
                 </button>
               ))}
             </div>
-            <Button variant="organic" size="sm">
-              Work With Us
-            </Button>
+
+            <div className="flex items-center space-x-2">
+              {/* Desktop CTA Button */}
+              <Button variant="organic" size="sm" className="hidden sm:flex">
+                Work With Us
+              </Button>
+              
+              {/* Mobile Menu */}
+              <Sheet>
+                <SheetTrigger asChild>
+                  <Button variant="ghost" size="sm" className="md:hidden">
+                    <Menu className="h-5 w-5" />
+                    <span className="sr-only">Open menu</span>
+                  </Button>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-72">
+                  <div className="flex flex-col space-y-6 pt-6">
+                    <div className="font-display font-bold text-xl text-foreground">
+                      Navigation
+                    </div>
+                    <div className="flex flex-col space-y-4">
+                      {sections.map((section) => (
+                        <button
+                          key={section.id}
+                          onClick={() => scrollToSection(section.id)}
+                          className={`text-left text-base font-medium transition-colors duration-200 p-3 rounded-lg ${
+                            activeSection === section.id 
+                              ? 'text-primary bg-primary/10' 
+                              : 'text-muted-foreground hover:text-foreground hover:bg-muted/50'
+                          }`}
+                        >
+                          {section.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="pt-4 border-t border-border">
+                      <Button variant="organic" className="w-full">
+                        Work With Us
+                      </Button>
+                    </div>
+                  </div>
+                </SheetContent>
+              </Sheet>
+            </div>
           </div>
         </div>
       </nav>
