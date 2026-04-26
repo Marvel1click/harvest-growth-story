@@ -2,64 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Premium Agency Case Study Design System - Organic Harvest Market
-All colors MUST be HSL.
-*/
+/* Premium agency case-study design system. All colors are HSL. */
 
 @layer base {
   :root {
-    /* Natural Color Palette */
-    --background: 45 23% 97%;
-    --foreground: 20 14% 20%;
+    --background: 48 38% 97%;
+    --foreground: 24 18% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 14% 20%;
+    --card-foreground: 24 18% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 14% 20%;
+    --popover-foreground: 24 18% 12%;
 
-    /* Fresh Green Primary */
-    --primary: 142 76% 36%;
+    --primary: 146 74% 27%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 142 45% 88%;
+    --primary-soft: 145 42% 90%;
 
-    /* Warm Earth Secondary */
-    --secondary: 32 21% 92%;
-    --secondary-foreground: 20 14% 20%;
+    --secondary: 43 42% 92%;
+    --secondary-foreground: 24 18% 12%;
 
-    /* Soft Muted Tones */
-    --muted: 45 23% 94%;
-    --muted-foreground: 25 12% 45%;
+    --muted: 43 26% 92%;
+    --muted-foreground: 28 10% 40%;
 
-    /* Warm Peach Accent */
-    --accent: 24 100% 88%;
-    --accent-foreground: 20 14% 20%;
-    --accent-deep: 24 85% 65%;
+    --accent: 15 84% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-deep: 15 74% 45%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 32 21% 88%;
-    --input: 32 21% 88%;
-    --ring: 142 76% 36%;
+    --border: 35 20% 84%;
+    --input: 35 20% 84%;
+    --ring: 146 74% 27%;
 
-    /* Design System Extensions */
-    --organic-green: 142 76% 36%;
-    --earth-brown: 25 35% 65%;
-    --warm-cream: 45 60% 95%;
-    --soft-orange: 24 85% 65%;
+    --organic-green: 146 74% 27%;
+    --earth-brown: 30 24% 34%;
+    --warm-cream: 48 48% 94%;
+    --soft-orange: 22 90% 70%;
+    --tomato: 9 78% 45%;
+    --apricot: 26 90% 73%;
+    --ink: 24 22% 10%;
     
-    /* Gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(142 76% 36%) 0%, hsl(24 85% 65%) 100%);
-    --gradient-organic: linear-gradient(180deg, hsl(45 60% 95%) 0%, hsl(142 45% 88%) 100%);
-    --gradient-earth: linear-gradient(90deg, hsl(32 21% 92%) 0%, hsl(45 23% 94%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(146 74% 27%) 0%, hsl(15 74% 45%) 100%);
+    --gradient-organic: linear-gradient(180deg, hsl(48 48% 94%) 0%, hsl(145 42% 90%) 100%);
+    --gradient-earth: linear-gradient(90deg, hsl(43 42% 92%) 0%, hsl(48 38% 97%) 100%);
     
-    /* Shadows */
-    --shadow-organic: 0 4px 20px hsl(142 76% 36% / 0.08);
-    --shadow-soft: 0 2px 12px hsl(25 35% 65% / 0.12);
-    --shadow-card: 0 8px 32px hsl(20 14% 20% / 0.06);
+    --shadow-organic: 0 14px 30px hsl(146 74% 27% / 0.14);
+    --shadow-soft: 0 10px 28px hsl(24 18% 12% / 0.06);
+    --shadow-card: 0 24px 60px hsl(24 18% 12% / 0.10);
+    --shadow-dashboard: 0 28px 80px hsl(24 18% 12% / 0.16);
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -122,7 +116,76 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-body text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer utilities {
+  .text-tomato {
+    color: hsl(var(--tomato));
+  }
+
+  .text-earth {
+    color: hsl(var(--earth-brown));
+  }
+
+  .bg-tomato {
+    background-color: hsl(var(--tomato));
+  }
+
+  .bg-apricot {
+    background-color: hsl(var(--apricot));
+  }
+
+  .bg-ink {
+    background-color: hsl(var(--ink));
+  }
+
+  .shadow-dashboard {
+    box-shadow: var(--shadow-dashboard);
+  }
+
+  .animate-enter {
+    animation: enter 700ms cubic-bezier(0.21, 1, 0.21, 1) both;
+  }
+
+  .animate-enter-delayed {
+    animation: enter 850ms cubic-bezier(0.21, 1, 0.21, 1) 120ms both;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
   }
 }

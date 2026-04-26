@@ -61,6 +61,9 @@ export default {
 					cream: 'hsl(var(--warm-cream))',
 					orange: 'hsl(var(--soft-orange))'
 				},
+				tomato: 'hsl(var(--tomato))',
+				apricot: 'hsl(var(--apricot))',
+				ink: 'hsl(var(--ink))',
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',
 					foreground: 'hsl(var(--sidebar-foreground))',
@@ -86,10 +89,11 @@ export default {
 			boxShadow: {
 				'organic': 'var(--shadow-organic)',
 				'soft': 'var(--shadow-soft)',
-				'card': 'var(--shadow-card)'
+				'card': 'var(--shadow-card)',
+				'dashboard': 'var(--shadow-dashboard)'
 			},
 			fontFamily: {
-				'display': ['Inter', 'system-ui', 'sans-serif'],
+				'display': ['Playfair Display', 'Georgia', 'serif'],
 				'body': ['Inter', 'system-ui', 'sans-serif']
 			},
 			keyframes: {
