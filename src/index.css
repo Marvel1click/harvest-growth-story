@@ -2,58 +2,58 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Premium agency case-study design system. All colors are HSL. */
+/* Organic Harvest storefront design system. All colors are HSL. */
 
 @layer base {
   :root {
-    --background: 48 38% 97%;
-    --foreground: 24 18% 12%;
+    --background: 43 43% 96%;
+    --foreground: 146 45% 16%;
 
     --card: 0 0% 100%;
-    --card-foreground: 24 18% 12%;
+    --card-foreground: 146 45% 16%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 24 18% 12%;
+    --popover-foreground: 146 45% 16%;
 
-    --primary: 146 74% 27%;
+    --primary: 146 45% 16%;
     --primary-foreground: 0 0% 100%;
-    --primary-soft: 145 42% 90%;
+    --primary-soft: 143 27% 89%;
 
-    --secondary: 43 42% 92%;
-    --secondary-foreground: 24 18% 12%;
+    --secondary: 44 35% 86%;
+    --secondary-foreground: 146 45% 16%;
 
-    --muted: 43 26% 92%;
-    --muted-foreground: 28 10% 40%;
+    --muted: 44 26% 91%;
+    --muted-foreground: 145 12% 37%;
 
-    --accent: 15 84% 58%;
+    --accent: 11 57% 46%;
     --accent-foreground: 0 0% 100%;
-    --accent-deep: 15 74% 45%;
+    --accent-deep: 11 61% 38%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 35 20% 84%;
-    --input: 35 20% 84%;
-    --ring: 146 74% 27%;
+    --border: 43 19% 78%;
+    --input: 43 19% 78%;
+    --ring: 146 45% 16%;
 
-    --organic-green: 146 74% 27%;
+    --organic-green: 146 45% 16%;
     --earth-brown: 30 24% 34%;
-    --warm-cream: 48 48% 94%;
+    --warm-cream: 43 43% 96%;
     --soft-orange: 22 90% 70%;
-    --tomato: 9 78% 45%;
+    --tomato: 11 57% 46%;
     --apricot: 26 90% 73%;
-    --ink: 24 22% 10%;
+    --ink: 146 45% 10%;
     
-    --gradient-hero: linear-gradient(135deg, hsl(146 74% 27%) 0%, hsl(15 74% 45%) 100%);
-    --gradient-organic: linear-gradient(180deg, hsl(48 48% 94%) 0%, hsl(145 42% 90%) 100%);
-    --gradient-earth: linear-gradient(90deg, hsl(43 42% 92%) 0%, hsl(48 38% 97%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(146 45% 16%) 0%, hsl(11 57% 46%) 100%);
+    --gradient-organic: linear-gradient(180deg, hsl(43 43% 96%) 0%, hsl(143 27% 89%) 100%);
+    --gradient-earth: linear-gradient(90deg, hsl(44 35% 86%) 0%, hsl(43 43% 96%) 100%);
     
-    --shadow-organic: 0 14px 30px hsl(146 74% 27% / 0.14);
-    --shadow-soft: 0 10px 28px hsl(24 18% 12% / 0.06);
-    --shadow-card: 0 24px 60px hsl(24 18% 12% / 0.10);
-    --shadow-dashboard: 0 28px 80px hsl(24 18% 12% / 0.16);
+    --shadow-organic: 0 14px 30px hsl(146 45% 16% / 0.14);
+    --shadow-soft: 0 10px 28px hsl(146 45% 16% / 0.06);
+    --shadow-card: 0 24px 60px hsl(146 45% 16% / 0.10);
+    --shadow-dashboard: 0 28px 80px hsl(146 45% 16% / 0.16);
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -72,43 +72,6 @@
     --sidebar-ring: 217.2 91.2% 59.8%;
   }
 
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
 }
 
 @layer base {
@@ -122,7 +85,13 @@
 
   body {
     @apply bg-background font-body text-foreground antialiased;
+    min-width: 320px;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
   }
 
   ::selection {
