@@ -1,29 +1,31 @@
-import { Toaster } from "@/components/ui/toaster.tsx";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import CaseStudy from "./pages/CaseStudy";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-const queryClient = new QueryClient();
+import { Toaster } from "@/components/ui/sonner";
+import { StoreProvider } from "@/storefront/StoreProvider";
+import { StoreLayout } from "@/storefront/components/StoreLayout";
+import { BasketPage } from "@/storefront/pages/BasketPage";
+import { BoxesPage } from "@/storefront/pages/BoxesPage";
+import { DeliveryPage } from "@/storefront/pages/DeliveryPage";
+import { HomePage } from "@/storefront/pages/HomePage";
+import { ShopPage } from "@/storefront/pages/ShopPage";
+import { StoreNotFound } from "@/storefront/pages/StoreNotFound";
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<CaseStudy />} />
-          <Route path="/index" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  <BrowserRouter>
+    <StoreProvider>
+      <Routes>
+        <Route element={<StoreLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/shop" element={<ShopPage />} />
+          <Route path="/boxes" element={<BoxesPage />} />
+          <Route path="/delivery" element={<DeliveryPage />} />
+          <Route path="/basket" element={<BasketPage />} />
+          <Route path="*" element={<StoreNotFound />} />
+        </Route>
+      </Routes>
+      <Toaster position="bottom-right" />
+    </StoreProvider>
+  </BrowserRouter>
 );
 
 export default App;
